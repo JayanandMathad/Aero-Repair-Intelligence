@@ -1,0 +1,9 @@
+scenario,moment,runs,ari_minus_erp_mae,lower95,upper95,ari_better_runs
+moderate_report,post_quote,10,-102.14781846,-112.45003177,-91.84560514,10
+moderate_report,pre_quote,10,-178.92457598,-194.86546908,-162.98368288,10
+null_report,post_quote,10,0.22843861,-0.00170326,0.45858048,1
+null_report,pre_quote,10,0.22827534,-0.00872491,0.46527560,1
+strong_report,post_quote,10,-190.68807783,-204.02070375,-177.35545190,10
+strong_report,pre_quote,10,-789.43550855,-830.85711234,-748.01390475,10
+strong_report_no_station_effect,post_quote,10,-191.32428109,-204.25755740,-178.39100479,10
+strong_report_no_station_effect,pre_quote,10,-796.32644007,-836.56004777,-756.09283238,10

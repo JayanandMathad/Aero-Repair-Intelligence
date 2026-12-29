@@ -1,0 +1,6 @@
+parent,event,visits,eligible_visits,share
+DEMO-01,finding/CORROSION,24,120,0.2
+DEMO-01,finding/WEAR,30,120,0.25
+DEMO-01,outcome/REPAIR,120,120,1.0
+DEMO-01,performed_part/KIT-7,32,120,0.26666666666666666
+DEMO-01,proposed_part/KIT-7,38,120,0.31666666666666665

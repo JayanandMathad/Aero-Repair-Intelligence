@@ -1,0 +1,11 @@
+parent,event,year,mentions_by_visit,dated_visits,share,change_pp
+DEMO-01,finding/CORROSION,2024,12,60,0.2,
+DEMO-01,finding/WEAR,2024,12,60,0.2,
+DEMO-01,outcome/REPAIR,2024,60,60,1.0,
+DEMO-01,performed_part/KIT-7,2024,14,60,0.23333333333333334,
+DEMO-01,proposed_part/KIT-7,2024,16,60,0.26666666666666666,
+DEMO-01,finding/CORROSION,2025,12,60,0.2,0.0
+DEMO-01,finding/WEAR,2025,18,60,0.3,10.0
+DEMO-01,outcome/REPAIR,2025,60,60,1.0,0.0
+DEMO-01,performed_part/KIT-7,2025,18,60,0.3,6.66667
+DEMO-01,proposed_part/KIT-7,2025,22,60,0.36666666666666664,10.0

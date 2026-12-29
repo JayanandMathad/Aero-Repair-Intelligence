@@ -1,0 +1,7 @@
+case,mean_changed,mean_margin_difference,lower95,upper95,positive_runs
+base,6.1,-30680.2,-41489,-19872,2
+break_even,7.8,7514.4,-8573,23602,12
+high_target,9,-76968.45,-100906,-53031,2
+low_exit,9.05,-47632,-76298,-18966,2
+high_exit,5.55,-33557.75,-50172,-16943,3
+expensive,9,-33368.45,-53250,-13487,4

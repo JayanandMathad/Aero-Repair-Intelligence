@@ -1,0 +1,7 @@
+dataset,metric,value,interpretation
+public_OCR_graph,eligible visits for analytics,0,No population rate or savings may be estimated
+public_OCR_graph,verified relationships,0,Candidate links require review
+fictional_demo,eligible visits,120,Constructed arithmetic example only
+fictional_demo,visits with wear and kit installed,24,Not a causal finding
+fictional_demo,confidence (% of wear visits),80.0,Not a real-world probability
+fictional_demo,lift,3.0,Not a validated forecasting result

@@ -1,0 +1,6 @@
+candidates,prepaid_bearings,spend,expected_contribution,expected_blocked,expected_unused,probability_negative
+B+C+F,0,50000,69315.25,0.825,0.0,0.016125
+B+C+F,1,50030,80696.51,0.38347,0.11694,0.000928
+C+D+F,2,51060,86449.94,0.27673,0.25345,0
+C+D+F,3,51090,90610.61,0.06757,0.83514,0
+C+D+F,4,51120,91654.28,0.00696,1.71392,0

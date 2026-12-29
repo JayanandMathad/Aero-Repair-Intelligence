@@ -1,0 +1,13 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE station(id TEXT PRIMARY KEY, label TEXT NOT NULL);
+CREATE TABLE visit(id TEXT PRIMARY KEY,station TEXT NOT NULL REFERENCES station,order_ref TEXT,parent_pn TEXT NOT NULL,serial TEXT,description TEXT NOT NULL,review TEXT NOT NULL CHECK(review IN ('checked','hold')),note TEXT, CHECK(review='hold' OR serial IS NOT NULL));
+CREATE TABLE document(id INTEGER PRIMARY KEY,source TEXT NOT NULL,url TEXT NOT NULL,revision TEXT NOT NULL,received_at TEXT,prior INTEGER REFERENCES document, UNIQUE(url,revision));
+CREATE TABLE evidence(id INTEGER PRIMARY KEY,visit TEXT NOT NULL REFERENCES visit,document INTEGER NOT NULL REFERENCES document,locator TEXT NOT NULL, UNIQUE(visit,document,locator),UNIQUE(id,visit));
+CREATE TABLE fact(id INTEGER PRIMARY KEY,visit TEXT NOT NULL, evidence INTEGER NOT NULL,kind TEXT NOT NULL CHECK(kind IN ('identity','request','test','finding','action','material','outcome','coverage','term')),stage TEXT NOT NULL,subject TEXT NOT NULL,detail TEXT NOT NULL,status TEXT NOT NULL,child_pn TEXT,qty REAL CHECK(qty>0),reason TEXT,review TEXT NOT NULL DEFAULT 'checked' CHECK(review IN ('checked','hold','retired')),FOREIGN KEY(evidence,visit) REFERENCES evidence(id,visit),UNIQUE(id,visit), UNIQUE(visit,evidence,kind,stage,subject,detail));
+CREATE TABLE link(visit TEXT NOT NULL, origin INTEGER NOT NULL,relation TEXT NOT NULL,target INTEGER NOT NULL,basis TEXT NOT NULL CHECK(basis IN ('explicit','interpretation')),PRIMARY KEY(origin,relation,target),FOREIGN KEY(origin,visit) REFERENCES fact(id,visit),FOREIGN KEY(target,visit) REFERENCES fact(id,visit),CHECK(origin<>target));
+CREATE INDEX part_lookup ON visit(parent_pn,serial);
+CREATE INDEX material_lookup ON fact(child_pn);
+CREATE VIEW trace AS SELECT f.*,v.parent_pn,v.serial,v.description,v.review AS visit_review,v.note,d.source,d.url,e.locator FROM fact f JOIN visit v ON f.visit=v.id JOIN evidence e ON e.id=f.evidence JOIN document d ON d.id=e.document;
+CREATE VIEW usable AS SELECT * FROM trace WHERE visit_review='checked' AND review='checked';
+CREATE VIEW material_history AS SELECT parent_pn,subject,child_pn,stage,status,reason,count(DISTINCT visit) AS visits FROM usable WHERE kind='material' GROUP BY parent_pn,subject,child_pn,stage,status,reason;
+CREATE VIEW action_history AS SELECT a.visit,a.parent_pn,a.subject,a.detail AS finding,b.detail AS work,b.stage,l.basis,a.url,a.locator,b.locator AS work_locator FROM link l JOIN usable a ON a.id=l.origin JOIN usable b ON b.id=l.target WHERE a.kind='finding' AND b.kind='action';

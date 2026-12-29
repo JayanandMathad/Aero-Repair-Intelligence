@@ -1,0 +1,8 @@
+CREATE TABLE documents(doc TEXT PRIMARY KEY,filename TEXT,warnings TEXT,visit TEXT,station TEXT,parent TEXT,serial TEXT,reviewer TEXT);
+CREATE TABLE mentions(id TEXT PRIMARY KEY,doc TEXT REFERENCES documents,pg INTEGER,ln INTEGER,code TEXT,kind TEXT,label TEXT,stage TEXT,assertion TEXT,qty INTEGER,subject TEXT,excerpt TEXT,flags TEXT,review TEXT,version TEXT,UNIQUE(doc,id));
+CREATE TABLE links(id INTEGER PRIMARY KEY,doc TEXT,src TEXT,dst TEXT,relation TEXT,basis TEXT,decision TEXT DEFAULT 'hold' CHECK(decision in ('hold','approved','rejected')),reviewer TEXT,note TEXT,reviewed_at TEXT,
+    FOREIGN KEY(doc,src) REFERENCES mentions(doc,id), FOREIGN KEY(doc,dst) REFERENCES mentions(doc,id), UNIQUE(src,dst,relation), CHECK(src<>dst));
+CREATE VIEW evidence AS SELECT l.id,d.filename,d.doc,d.visit,d.station,d.parent,d.serial,a.code first_code,a.label first_label,a.stage first_stage,a.pg first_page,a.ln first_line,a.excerpt first_text,l.relation,b.code second_code,b.label second_label,b.stage second_stage,b.pg second_page,b.ln second_line,b.excerpt second_text,l.basis,l.decision,d.warnings,a.flags first_flags,b.flags second_flags,a.review a_review,b.review b_review,l.note
+    FROM links l JOIN documents d ON l.doc=d.doc JOIN mentions a ON a.id=l.src JOIN mentions b ON b.id=l.dst;
+CREATE VIEW verified AS SELECT * FROM evidence WHERE decision='approved' AND a_review='approved' AND b_review='approved' AND length(visit)>0 AND length(station)>0 AND length(parent)>0 AND length(serial)>0;
+CREATE VIEW performed_material AS SELECT DISTINCT d.visit,d.parent,m.label material,m.qty,m.id,m.pg,m.ln FROM documents d JOIN mentions m USING(doc) WHERE m.kind='material' AND m.stage='performed' AND m.review='approved' AND d.visit IS NOT NULL AND m.qty>0;

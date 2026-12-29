@@ -1,0 +1,28 @@
+code	category	label	pattern
+CORROSION	finding	Corrosion	corrosion|corroded|corrosive attack
+SEAL_DEGRADATION	finding	Seal deterioration	seals? (?:found |is |are )?(?:deteriorated|degraded)|seal (?:degradation|deterioration)
+WEAR	finding	Wear	worn|wear|abrasion
+EXTERNAL_LEAK	finding	External leakage	external leak(?:s|age|ing)?
+INTERNAL_LEAK	finding	Internal leakage	internal leak(?:s|age|ing)?
+LEAK	finding	Leakage, unspecified	leak(?:s|age|ing)?
+CONTAMINATION	finding	Contamination	contaminated|contamination
+CRACK	finding	Cracking	cracks?|cracking|cracked
+SCRATCH	finding	Scratching	scratched|scratches|scratch
+DAMAGE	finding	Damage	damaged|damage
+DEPOSIT	finding	Mineral deposits	calcified|calcification|limescale|chalk deposits
+INOPERATIVE	finding	Inoperative	inop|inoperative|nonfunctional
+DISCREPANCY	finding	Discrepancy	discrepanc(?:y|ies)
+TEST_FAIL	test	Functional test failure	failed (?:the )?(?:initial |final )?(?:functional |operational |bench )?(?:test|check)|(?:functional |operational |initial |final )?(?:test|check)(?:ing)? (?:was )?(?:failed|unsuccessful)
+TEST_PASS	test	Successful test	passed (?:the )?(?:initial |final )?(?:functional |operational |bench )?(?:test|check)|(?:functional |operational |initial |final )?(?:test|check)(?:ing)? (?:was )?(?:passed|successful)
+REPLACE	action	Replacement	replac(?:e|ed|ement|ing)|renew(?:ed|al)?
+CLEAN	action	Cleaning	cleaned|cleaning|clean
+DISINFECT	action	Disinfection	disinfected|disinfection
+REASSEMBLE	action	Reassembly	reassembled|reassembly
+DISASSEMBLE	action	Disassembly	disassembled|disassembly
+DESCALE	action	Descaling	descaled|descaling
+RECOAT	action	Recoating	recoated|recoating
+OVERHAUL	action	Overhaul	overhauled|overhaul
+REPAIR	action	Repair	repaired|repair
+TEST	action	Testing	tested|testing|bench check
+BER	outcome	Beyond economic repair	ber|beyond economic(?:al)? repair
+NFF	outcome	No fault found	no fault found|nff|no defect found

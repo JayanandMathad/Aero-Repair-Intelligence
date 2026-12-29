@@ -1,0 +1,9 @@
+code,category,stage,assertion,candidate_mentions,documents
+ID_ORDER,identity,header,as_read,1,1
+ID_PART,identity,header,as_read,1,1
+ID_SERIAL,identity,header,as_read,1,1
+LEAK,finding,reported,reported,1,1
+MATERIAL,material,performed,as_read,1,1
+MATERIAL,material,proposed,as_read,1,1
+REPAIR,outcome,disposition,stated,1,1
+WEAR,finding,inspection,stated,1,1

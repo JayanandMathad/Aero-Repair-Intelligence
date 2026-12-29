@@ -1,0 +1,4 @@
+numpy
+pandas
+scipy
+PyMuPDF==1.26.6
